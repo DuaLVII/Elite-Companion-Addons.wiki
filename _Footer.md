@@ -1,0 +1,1 @@
+[Addon gallery](https://github.com/DuaLVII/Elite-Companion-Addons) · [Contributing](https://github.com/DuaLVII/Elite-Companion-Addons/blob/main/CONTRIBUTING.md) · [Report a problem](https://github.com/DuaLVII/Elite-Companion-Addons/issues) · Elite Dangerous is a trademark of Frontier Developments plc; Elite Companion is a fan-made tool, not affiliated with Frontier.
