@@ -59,7 +59,10 @@ set("lowFuel", true);                   // for a DataTrigger
 let search = get("search");             // read back a value (e.g. one the view changed)
 ```
 
-Values that haven't really changed aren't sent to the view again, so it's fine to call `show()` often.
+Values that haven't really changed aren't sent to the view again, so it's fine to call `show()` often. The app
+gathers up `set()` calls and shows the newest value of each a moment later (so ten `set("rows", …)` in a row cost
+one redraw), and `get()` always gives back the newest value. A module that can't be seen (on another tab or page)
+isn't redrawn at all until it's back on screen.
 
 ## store
 
@@ -146,3 +149,17 @@ show();
 ```
 
 Having a single `show()` keeps things simple, and the app calls it for you when the language changes.
+
+## Keeping it quick
+
+Scripts run on the app's main thread, so a slow one holds the window up. The console's `perf` command lists the time
+each addon takes.
+
+- **Only listen for what you use.** An event nobody listens for isn't even read into your script; `on("*", …)` makes
+  every event go through it.
+- **Not much in `tick`.** It runs every second whether anything happened or not: check a value, don't rebuild lists.
+- **Big tables once.** Put data tables in `const`s at the end of the file (they're read when the script starts) and
+  build any lookup from them the first time it's needed, not on every event.
+- **During `replay`,** add things up but skip work only the screen needs (sorting long lists, formatting), or do it in
+  one `show()`: the app already waits until the replay's queued events are done before redrawing.
+- **Keep `store` small.** It's saved as text: trim old entries (keep 60 days, the last 200 items…).
